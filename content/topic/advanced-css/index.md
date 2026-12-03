@@ -194,13 +194,13 @@ This is particularly noticeable (and helpful) for centered text! There is also [
 
 **But also, as Bringhurst says, “read the text before designing it.” Always put yourself in the mind of your reader!**
 
-<aside>
-
-Remember that [*there is no perfect layout*](../../syllabus.md#unit-2-there-is-no-perfect-layout)!
-
-These strategies only work if you can *manually* edit your text content, which is often not feasible—with templating/content management systems, editors, time, and so on.
-
-<sub>Do it when you can—and give more attention to your large headings, then your body copy, etc. going down your hierarchy.</sub>
+> [!CAUTION]
+>
+> Remember that [*there is no perfect layout*](../../syllabus.md#unit-2-there-is-no-perfect-layout)!
+>
+> These strategies only work if you can *manually* edit your text content, which is often not feasible—with templating/content management systems, editors, time, and so on.
+>
+> <sub>Do it when you can—and give more attention to your large headings, then your body copy, etc. going down your hierarchy.</sub>
 
 </aside>
 
