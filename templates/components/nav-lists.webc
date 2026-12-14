@@ -118,7 +118,7 @@
 				a {
 					block-size:          var(--resolve);
 					inline-size:         max-content;
-					max-inline-size:     100%;
+					max-inline-size:     var(--stretch);
 					scroll-margin-block: calc(3 * var(--resolve) + var(--3px));
 
 					/* Externals. */

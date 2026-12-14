@@ -179,7 +179,7 @@
 					--resolve: 1cap; /* Pass this down. */
 
 					inline-size:     fit-content;
-					max-inline-size: 100%; /* Retain wrapping! */
+					max-inline-size: var(--stretch); /* Retain wrapping! */
 
 					/* Anchor. */
 					a[href^='#'] {

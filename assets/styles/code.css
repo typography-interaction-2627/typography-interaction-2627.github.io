@@ -20,7 +20,7 @@ samp {
 	font-weight:     initial;
 	isolation:       isolate;
 	margin-block:    var(---3px);
-	max-inline-size: calc(100% - 1ch);
+	max-inline-size: var(--stretch);
 	overflow-x:      auto;
 	overflow-y:      clip;
 	padding-block:   var(--2px);

@@ -129,7 +129,7 @@
 				--filter:          saturate(var(--in-view)) contrast(calc(2 - var(--in-view))) brightness(calc(2 - var(--in-view)));
 
 				filter:          var(--filter);
-				max-inline-size: 100%;
+				max-inline-size: var(--stretch);
 
 				/* TODO Abstract this pattern! */
 				@supports (animation-timeline: view()) {
@@ -154,7 +154,7 @@
 
 			iframe {
 				aspect-ratio:   var(--ratio);
-				inline-size:    100%;
+				inline-size:    var(--stretch);
 				max-block-size: var(--max);
 
 				/* Code previews. */
@@ -275,6 +275,17 @@
 	}
 </style>
 <script type="module">
+	const previewObserver = new IntersectionObserver((entries, observer) => {
+		entries.forEach(({ isIntersecting, target }) => {
+			if (!isIntersecting) return
+
+			target.loading = 'eager'
+			observer.unobserve(target)
+		})
+	}, { rootMargin: '100% 0px' })
+
+	document.querySelectorAll('figure iframe[loading="lazy"]').forEach((preview) => previewObserver.observe(preview))
+
 	// Match the dithering “pixel” to our scaled pixel.
 	let frame
 

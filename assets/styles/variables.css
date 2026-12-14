@@ -155,6 +155,10 @@
 			var(--1px) var(--1px)
 		);
 
+		--stretch: 100%;
+
+		@supports (width: stretch) { --stretch: stretch }
+
 		/* Explicit-sized for rounding. */
 		@container style(--columns) {
 			--column: round(down, (var(--main) - (var(--alley) * (var(--columns) - 1))) / var(--columns), var(--1px));
