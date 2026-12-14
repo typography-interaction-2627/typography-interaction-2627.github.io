@@ -126,12 +126,12 @@
 			/* TODO How to have this always snap to pixel height? Takes “windows” off-pattern! */
 			:is(img, iframe, object) {
 				--lines--adjusted: calc((var(--lines)) * 1rlh + 1rcap + var(--4px));
+				--filter:          saturate(var(--in-view)) contrast(calc(2 - var(--in-view))) brightness(calc(2 - var(--in-view)));
 
-				filter:          saturate(var(--in-view)) contrast(calc(2 - var(--in-view))) brightness(calc(2 - var(--in-view)));
+				filter:          var(--filter);
 				max-inline-size: 100%;
 
 				/* TODO Abstract this pattern! */
-				/* TODO Prevent flickering/HDR with different `filter`! */
 				@supports (animation-timeline: view()) {
 					animation-fill-mode:       both;
 					animation-name:            in-view;
@@ -139,6 +139,9 @@
 					animation-timeline:        view();
 					animation-timing-function: ease-in-out;
 				}
+
+				/* Prevent HDR flickering on iOS. */
+				@supports (-webkit-touch-callout: none) { --filter: saturate(var(--in-view)) }
 			}
 
 			:is(img, object) {
